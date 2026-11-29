@@ -36,7 +36,8 @@ jobs:
         run: HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install make xz ldid
 
       - name: Update version in control file
-        run: sed -i '' "s/^Version:.*/Version: 1.0.${{ github.run_number }}/" control
+        run: |
+          sed -i '' "s/^Version:.*/Version: 1.0.${{ github.run_number }}/" control
 
       - name: Build package (rootless)
         run: THEOS=theos gmake clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
